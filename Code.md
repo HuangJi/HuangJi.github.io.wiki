@@ -1,18 +1,10 @@
 Welcome to the HuangJi.github.io wiki!
 
-## Passing Data Between View Controllers
-```objective-c
-- (IBAction)nextScreenButtonTapped:(id)sender
-{
-    DestinationViewController *destinationController = [[DestinationViewController alloc] init];
-    destinationController.name = self.myModel.name;
-    [self.navigationController pushViewController:destinationController animated:YES];
-}
-```
 
-# iOS Implementation Example code
 
-## TableView 
+### iOS Implementation Example code
+
+#### TableView 
 ```Objective-C
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *CellIdentifier = @"CellIdentifier";
@@ -43,5 +35,14 @@ Welcome to the HuangJi.github.io wiki!
 
     [self.navigationController pushViewController:detailView animated:YES];
 //    [self performSegueWithIdentifier:@"GoToDetailSegue"];
+}
+```
+
+#### Passing Data Between View Controllers
+```objective-c
+- (IBAction)nextScreenButtonTapped:(id)sender {
+    DestinationViewController *destinationController = [[DestinationViewController alloc] init];
+    destinationController.name = self.myModel.name;
+    [self.navigationController pushViewController:destinationController animated:YES];
 }
 ```
