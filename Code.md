@@ -54,3 +54,17 @@ Welcome to the HuangJi.github.io wiki!
     self.nameTextField.text = self.name;
 }
 ```
+
+#### How to get the files inside a folder in Supporting Files
+[ref](http://stackoverflow.com/questions/11260150/how-to-get-the-files-inside-a-folder-in-supporting-files-in-xcode-4-2)
+The Xcode does not generate any folders in your app bundle that corresponds to groups. Any resources added are present in Copy Bundle Resources in your target's Build Phases. You then access your resource under [[NSBundle mainBundle] bundlePath] path.
+
+But if you want to count files under any folder then while adding that folder you must check the option :
+
+"Create folder references for any added folders."
+
+This will create folders and sub-folders in the same hierarchy as you add them.Then you can easily count them in the same manner you are doing above...
+```objective-c
+NSArray *fileList = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:[[NSBundle mainBundle] resourcePath] error: nil];
+NSLog(@"the fileList is %d",[fileList count]);
+```
