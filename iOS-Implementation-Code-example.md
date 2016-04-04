@@ -1,0 +1,34 @@
+Welcome to the HuangJi.github.io wiki!
+
+```Objective-C
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    static NSString *CellIdentifier = @"CellIdentifier";
+
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
+    }
+
+    cell.textLabel.text = [self.dataList objectAtIndex:indexPath.row];
+    cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
+    return cell;
+}
+```
+
+```Objective-C
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return [self.dataList count];
+}
+```
+
+```Objective-C
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    DetailViewController *detailView = [self.storyboard instantiateViewControllerWithIdentifier:@"Detail"];
+//    [detailView setDetailTitle:[self.dataList objectAtIndex:indexPath.row]];
+    detailView.title = [self.dataList objectAtIndex:indexPath.row];
+
+    [self.navigationController pushViewController:detailView animated:YES];
+//    [self performSegueWithIdentifier:@"GoToDetailSegue"];
+}
+```
