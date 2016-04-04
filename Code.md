@@ -69,3 +69,8 @@ This will create folders and sub-folders in the same hierarchy as you add them.T
 NSArray *fileList = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:[[NSBundle mainBundle] resourcePath] error: nil];
 NSLog(@"the fileList is %d",[fileList count]);
 ```
+or
+```objective-c
+NSString *fileUrl = [NSString stringWithFormat:@"%@%@", [[NSBundle mainBundle] resourcePath], @"/audio"];
+self.audioList = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:fileUrl error: nil];
+```
