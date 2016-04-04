@@ -46,3 +46,10 @@ Welcome to the HuangJi.github.io wiki!
     [self.navigationController pushViewController:destinationController animated:YES];
 }
 ```
+```objective-c
+// DestinationViewController.m
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.nameTextField.text = self.name;
+}
+```
